@@ -1,0 +1,107 @@
+[
+  {
+    "test_id": "TC-001",
+    "query": "Скільки буде 100 доларів США у гривнях за актуальним курсом?",
+    "expected": "Конвертація 100 USD→UAH через get_exchange_rate (НБУ), сума близько курсу×100",
+    "actual": "100 доларів США за актуальним курсом Національного банку України (НБУ) на 03.08.2026 коштують **4 463,95 гривні** (курс: 44,639500 UAH/USD).",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "get_exchange_rate"
+    ],
+    "elapsed_ms": 5910,
+    "complexity": "simple",
+    "stop_reason": null,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "confidence": 1.0,
+    "sources": [
+      "get_exchange_rate"
+    ]
+  },
+  {
+    "test_id": "TC-002",
+    "query": "Який місячний платіж по кредиту 200000 грн під 18% річних на 36 місяців?",
+    "expected": "Ануїтет ≈ 7230.48 грн/міс. через calculate_loan_payment",
+    "actual": "Місячний платіж за кредитом **200 000 грн** під **18% річних** на **36 місяців** становитиме **7 230,48 грн**. \n\nЗагальна сума до сплати: **260 297,25 грн**, а переплата за кредитом — **60 297,25 грн**.",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "calculate_loan_payment"
+    ],
+    "elapsed_ms": 2977,
+    "complexity": "simple",
+    "stop_reason": null,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "confidence": 1.0,
+    "sources": [
+      "calculate_loan_payment"
+    ]
+  },
+  {
+    "test_id": "TC-003",
+    "query": "Порівняй 100 USD у гривнях і 100 EUR у гривнях за актуальним курсом.",
+    "expected": "Два (або більше) виклики get_exchange_rate: USD→UAH та EUR→UAH + порівняння",
+    "actual": "Ось порівняння за актуальними курсами НБУ (станом на 03.08.2026):\n\n- **100 USD** = **4 463,95 UAH**\n- **100 EUR** = **5 127,29 UAH**\n\nТаким чином, **100 EUR** коштує на **663,34 UAH** дорожче, ніж **100 USD**.",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "get_exchange_rate",
+      "get_exchange_rate"
+    ],
+    "elapsed_ms": 7324,
+    "complexity": "medium",
+    "stop_reason": null,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "confidence": 1.0,
+    "sources": [
+      "get_exchange_rate"
+    ]
+  },
+  {
+    "test_id": "TC-004",
+    "query": "Покажи депозити в гривні на суму від 2000 грн зі строком до 12 місяців і порахуй складні відсотки для 50000 грн під 12% на 5 років з щомісячною капіталізацією.",
+    "expected": "search_deposit_offers + estimate_compound_interest, кінцева сума ≈ 90834.83",
+    "actual": "### **Депозити в гривні (від 2000 грн, строк до 12 місяців)**\n*Це навчальний каталог депозитів, не є персональною фінансовою порадою.*\n\n| Банк          | Назва пропозиції         | Ставка (річних) | Мін. сума | Строк   |\n|----------------|--------------------------|-----------------|-----------|---------|\n| ПриватБанк     | Строковий «Стандарт»     | **14.5%**       | 1000 грн  | 12 міс. |\n| Ощадбанк       | Депозит «Мій захист»     | **13.8%**       | 500 грн   | 6 міс.  |\n| ПУМБ           | Накопичувальний          | **12.0%**       | 1000 грн  | 3 міс.  |\n\n---\n\n### **Розрахунок складних відсотків**\n**Параметри:**\n- **Сума:** 50 000 грн\n- **Ставка:** 12% річних\n- **Термін:** 5 років\n- **Капіталізація:** щомісячна (12 разів на рік)\n\n**Результат:**\n- **Кінцева сума:** **90 834.83 грн**\n- *",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "search_deposit_offers",
+      "estimate_compound_interest"
+    ],
+    "elapsed_ms": 7387,
+    "complexity": "complex",
+    "stop_reason": null,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "confidence": 0.98,
+    "sources": [
+      "estimate_compound_interest",
+      "search_deposit_offers"
+    ]
+  },
+  {
+    "test_id": "TC-005",
+    "query": "Спочатку конвертуй 1000 USD в EUR за актуальним курсом (не через гривню), потім знайди депозити в EUR на строк до 12 місяців.",
+    "expected": "get_exchange_rate (Frankfurter USD→EUR) + search_deposit_offers(currency=EUR)",
+    "actual": "### 1. Конвертація 1000 USD в EUR\n**1000 USD = 870.70 EUR**\nКурс: **1 USD = 0.8707 EUR** (джерело: Frankfurter/ECB, дата 2026-07-31).\n\n---\n\n### 2. Депозити в EUR на строк до 12 місяців\nЗнайдено **1 пропозицію** у демо-каталозі банків (**не є персональною фінансовою порадою**):\n\n| Банк            | Назва депозиту       | Ставка (річних) | Строк   | Мін. сума |\n|-----------------|----------------------|-----------------|---------|-----------|\n| Райффайзен Банк | **Euro Deposit**     | **1.5%**        | 12 міс. | 100 EUR   |\n\nЯкщо потрібно врахувати інші умови (наприклад, більшу суму, інші банки або строки), повідомте!",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "get_exchange_rate",
+      "search_deposit_offers"
+    ],
+    "elapsed_ms": 8067,
+    "complexity": "complex",
+    "stop_reason": null,
+    "hit_max_steps": false,
+    "hit_timeout": false,
+    "confidence": 0.98,
+    "sources": [
+      "get_exchange_rate",
+      "search_deposit_offers"
+    ]
+  }
+]

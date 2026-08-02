@@ -1,0 +1,59 @@
+{
+  "total_steps": 4,
+  "total_time_ms": 5176,
+  "meta": {
+    "query": "Скільки буде 50 євро у гривнях?"
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "Скільки буде 50 євро у гривнях?",
+      "output": "Зараз дізнаюся актуальний курс та конвертую 50 євро в гривні.",
+      "tool_calls": [
+        "get_exchange_rate"
+      ],
+      "timestamp": "2026-08-02T10:58:57.329598+00:00",
+      "elapsed_ms": 885
+    },
+    {
+      "step": 1,
+      "node": "tools",
+      "input": "['get_exchange_rate']",
+      "output": "50.0000 EUR = 2563.6450 UAH (курс 51.272900 UAH/EUR; джерело: НБУ, дата 03.08.2026)",
+      "tool_calls": [
+        "get_exchange_rate"
+      ],
+      "timestamp": "2026-08-02T10:59:00.321451+00:00",
+      "elapsed_ms": 3877
+    },
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "[safety check]",
+      "output": "Досягнуто ліміт кроків (1). Оброблено 1 кроків agent-вузла.",
+      "tool_calls": [],
+      "timestamp": "2026-08-02T10:59:00.322619+00:00",
+      "elapsed_ms": 3878,
+      "extra": {
+        "stopped": true,
+        "reason": "Досягнуто ліміт кроків (1). Оброблено 1 кроків agent-вузла."
+      }
+    },
+    {
+      "step": 1,
+      "node": "formatter",
+      "input": "dialog→AgentResponse",
+      "output": "На основі актуального курсу Національного банку України (НБУ) від 03.08.2026, **50 євро** складають **2563,65 гривні** (курс: 51,272900 UAH/EUR).\n\n(Зупинка: Досягнуто ліміт кроків (1). Оброблено 1 кроків agent-вузла.)",
+      "tool_calls": [
+        "get_exchange_rate"
+      ],
+      "timestamp": "2026-08-02T10:59:01.618962+00:00",
+      "elapsed_ms": 5174,
+      "extra": {
+        "confidence": 0.6,
+        "stop_reason": "Досягнуто ліміт кроків (1). Оброблено 1 кроків agent-вузла."
+      }
+    }
+  ]
+}
